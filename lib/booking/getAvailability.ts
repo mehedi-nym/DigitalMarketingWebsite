@@ -1,6 +1,6 @@
 import dayjs from 'dayjs'
 import { supabaseServer } from '@/lib/supabase-server'
-import { generateSlots } from './generateSlots'
+import { CONSULTATION_SLOTS } from './consultationSlots'
 
 export async function getAvailability(date: Date) {
   const formattedDate = dayjs(date).format('YYYY-MM-DD')
@@ -17,39 +17,41 @@ export async function getAvailability(date: Date) {
   }
 
   // 2️⃣ Check blocked date
-  const { data: blocked } = await supabaseServer
+  const { data: blocked, error: blockedError } = await supabaseServer
     .from('consultation_blocked_dates')
     .select('*')
     .eq('date', formattedDate)
     .single()
 
-  if (blocked) {
-    return { slots: [], isBlocked: true }
+  if (blockedError && blockedError.code !== 'PGRST116') {
+    return { error: 'Could not check date availability.' }
   }
+  if (blocked) return { slots: [], bookedSlots: [], isBlocked: true, isDayFull: true }
 
   // 3️⃣ Fetch existing bookings
-  const { data: bookings } = await supabaseServer
-    .from('consultations')
-    .select('consultation_time')
-    .eq('consultation_date', formattedDate)
-    .in('status', ['pending', 'confirmed'])
+  const { data: bookings, error: bookingsError } = await supabaseServer
+    .rpc('get_consultation_availability', { p_date: formattedDate })
 
-  const bookedTimes =
-    bookings?.map((b) =>
-      dayjs(b.consultation_time, 'HH:mm:ss').format('HH:mm')
-    ) || []
+  if (bookingsError) {
+    return { error: 'Could not load booked times.' }
+  }
+
+  const availabilityRows = bookings as { consultation_time: string; status: string | null }[] | null
+  const bookedTimes = availabilityRows
+    ?.filter((booking) => booking.status !== 'reserved')
+    .map((booking) => booking.consultation_time.slice(0, 5)) || []
+  const reservedTimes = availabilityRows
+    ?.filter((booking) => booking.status === 'reserved')
+    .map((booking) => booking.consultation_time.slice(0, 5)) || []
 
     // 4️⃣ Generate all possible slots
-    const allSlots = generateSlots(
-      settings.start_time,
-      settings.end_time,
-      settings.slot_duration
-    )
+    const allSlots = CONSULTATION_SLOTS
   
     // 5️⃣ Filter out booked slots
-    const availableSlots = allSlots.filter(
-      (slot) => !bookedTimes.includes(slot)
+    const bookedSlots = allSlots.filter(
+      (slot) => bookedTimes.includes(slot)
     )
-  
-    return { slots: availableSlots, isBlocked: false }
+    const reservedSlots = allSlots.filter((slot) => reservedTimes.includes(slot))
+    const isDayFull = allSlots.every((slot) => bookedTimes.includes(slot) || reservedTimes.includes(slot))
+    return { slots: allSlots, bookedSlots, reservedSlots, isBlocked: false, isDayFull }
   }

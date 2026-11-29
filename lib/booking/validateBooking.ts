@@ -1,5 +1,6 @@
 import dayjs from 'dayjs'
 import { supabaseServer } from '@/lib/supabase-server'
+import { CONSULTATION_SLOTS } from './consultationSlots'
 
 export async function validateBooking(
   date: Date,
@@ -19,32 +20,20 @@ export async function validateBooking(
   }
 
   // 2️⃣ Check existing booking
-  const { data: existing } = await supabaseServer
-    .from('consultations')
-    .select('*')
-    .eq('consultation_date', formattedDate)
-    .eq('consultation_time', time)
-    .in('status', ['pending', 'confirmed'])
+  const { data: bookings, error: bookingsError } = await supabaseServer
+    .rpc('get_consultation_availability', { p_date: formattedDate })
 
-  if (existing && existing.length > 0) {
+  if (bookingsError) {
+    return { valid: false, message: 'Could not verify availability. Please try again later.' }
+  }
+
+  const availabilityRows = bookings as { consultation_time: string }[] | null
+  if (availabilityRows?.some((booking) => booking.consultation_time.slice(0, 5) === time.slice(0, 5))) {
     return { valid: false, message: 'Time slot already booked.' }
   }
 
-  // 3️⃣ Check max_per_day
-  const { data: settings } = await supabaseServer
-    .from('consultation_settings')
-    .select('*')
-    .eq('is_active', true)
-    .single()
-
-  const { data: bookings } = await supabaseServer
-    .from('consultations')
-    .select('*')
-    .eq('consultation_date', formattedDate)
-    .in('status', ['pending', 'confirmed'])
-
-  if ((bookings?.length || 0) >= settings.max_per_day) {
-    return { valid: false, message: 'This day is fully booked.' }
+  if (!CONSULTATION_SLOTS.includes(time.slice(0, 5))) {
+    return { valid: false, message: 'That time is not a valid consultation slot.' }
   }
 
   return { valid: true }
