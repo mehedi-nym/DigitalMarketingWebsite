@@ -16,6 +16,10 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Consultation bookings
+
+The booking form supports online and in-person consultations. Apply the consultation meeting and office migrations. An administrator can configure `consultation_settings.office_address` and `consultation_settings.office_map_url`; the offline confirmation uses both for the address and map link. Online confirmations tell customers that the calendar invitation and meeting link will be sent to their email.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
