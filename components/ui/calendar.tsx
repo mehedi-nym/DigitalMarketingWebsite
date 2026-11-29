@@ -29,7 +29,7 @@ function Calendar({
     <DayPicker
       showOutsideDays={showOutsideDays}
       className={cn(
-        'bg-background group/calendar p-3 [--cell-size:32px] [[data-slot=card-content]_&]:bg-transparent [[data-slot=popover-content]_&]:bg-transparent',
+        'bg-transparent group/calendar p-3 [--cell-size:32px] [[data-slot=card-content]_&]:bg-transparent [[data-slot=popover-content]_&]:bg-transparent',
         String.raw`rtl:**:[.rdp-button\_next>svg]:rotate-180`,
         String.raw`rtl:**:[.rdp-button\_previous>svg]:rotate-180`,
         className,
@@ -41,28 +41,28 @@ function Calendar({
         ...formatters,
       }}
       classNames={{
-        root: cn('w-fit', defaultClassNames.root),
+        root: cn('w-full', defaultClassNames.root),
         months: cn(
-          'flex gap-4 flex-col md:flex-row relative',
+          'flex w-full gap-4 flex-col md:flex-row relative',
           defaultClassNames.months,
         ),
-        month: cn('flex flex-col w-full gap-4', defaultClassNames.month),
+        month: cn('flex flex-col w-full min-w-[300px] gap-5', defaultClassNames.month),
         nav: cn(
-          'flex items-center gap-1 w-full absolute top-0 inset-x-0 justify-between',
+          'flex items-center gap-2 absolute top-0 right-0 justify-end',
           defaultClassNames.nav,
         ),
         button_previous: cn(
           buttonVariants({ variant: buttonVariant }),
-          'size-8 aria-disabled:opacity-50 p-0 select-none',
+          'size-8 rounded-full aria-disabled:opacity-40 p-0 select-none text-gray-500 hover:bg-gray-100',
           defaultClassNames.button_previous,
         ),
         button_next: cn(
           buttonVariants({ variant: buttonVariant }),
-          'size-8 aria-disabled:opacity-50 p-0 select-none',
+          'size-8 rounded-full aria-disabled:opacity-40 p-0 select-none text-gray-500 hover:bg-gray-100',
           defaultClassNames.button_next,
         ),
         month_caption: cn(
-          'flex items-center justify-center h-8 w-full px-8',
+          'flex items-center justify-start h-8 w-full pr-20',
           defaultClassNames.month_caption,
         ),
         dropdowns: cn(
@@ -80,17 +80,17 @@ function Calendar({
         caption_label: cn(
           'select-none font-medium',
           captionLayout === 'label'
-            ? 'text-sm'
+            ? 'text-sm font-semibold uppercase tracking-wide text-gray-700'
             : 'rounded-md pl-2 pr-1 flex items-center gap-1 text-sm h-8 [&>svg]:text-muted-foreground [&>svg]:size-3.5',
           defaultClassNames.caption_label,
         ),
-        table: 'w-full border-collapse',
+        table: 'w-full table-fixed border-collapse',
         weekdays: cn('flex', defaultClassNames.weekdays),
         weekday: cn(
-          'text-muted-foreground rounded-md flex-1 font-normal text-[0.8rem] select-none',
+          'text-muted-foreground rounded-md flex-1 font-medium text-[0.65rem] uppercase tracking-wide select-none',
           defaultClassNames.weekday,
         ),
-        week: cn('flex w-full mt-2', defaultClassNames.week),
+        week: cn('flex w-full mt-2.5', defaultClassNames.week),
         week_number_header: cn(
           'select-none w-8',
           defaultClassNames.week_number_header,
@@ -100,7 +100,7 @@ function Calendar({
           defaultClassNames.week_number,
         ),
         day: cn(
-          'relative w-full h-full p-0 text-center [&:first-child[data-selected=true]_button]:rounded-l-md [&:last-child[data-selected=true]_button]:rounded-r-md group/day aspect-square select-none',
+          'relative w-full h-full p-0 text-center group/day aspect-square select-none',
           defaultClassNames.day,
         ),
         range_start: cn(
@@ -109,17 +109,14 @@ function Calendar({
         ),
         range_middle: cn('rounded-none', defaultClassNames.range_middle),
         range_end: cn('rounded-r-md bg-accent', defaultClassNames.range_end),
-        today: cn(
-          'bg-accent text-accent-foreground rounded-md data-[selected=true]:rounded-none',
-          defaultClassNames.today,
-        ),
+        today: cn(defaultClassNames.today, 'bg-transparent text-inherit rounded-full'),
         outside: cn(
-          'text-muted-foreground aria-selected:text-muted-foreground',
           defaultClassNames.outside,
+          'text-gray-400 aria-selected:text-gray-400',
         ),
         disabled: cn(
-          'text-muted-foreground opacity-50',
           defaultClassNames.disabled,
+          'text-gray-500 opacity-100',
         ),
         hidden: cn('invisible', defaultClassNames.hidden),
         ...classNames,
@@ -185,8 +182,10 @@ function CalendarDayButton({
     if (modifiers.focused) ref.current?.focus()
   }, [modifiers.focused])
 
-  // Custom styling for booked and disabled dates
-  const isBooked = modifiers.booked
+  // Availability levels are separate modifiers so full dates remain visibly red even while disabled.
+  const isFullyBooked = modifiers.fullyBooked
+  const isLowAvailability = modifiers.lowAvailability
+  const isGoodAvailability = modifiers.goodAvailability
   const isDisabled = modifiers.disabled
 
   return (
@@ -201,17 +200,19 @@ function CalendarDayButton({
         !modifiers.range_end &&
         !modifiers.range_middle
       }
+      data-today={modifiers.today}
       data-range-start={modifiers.range_start}
       data-range-end={modifiers.range_end}
       data-range-middle={modifiers.range_middle}
       className={cn(
-        'data-[selected-single=true]:bg-[#591FFF] data-[selected-single=true]:text-white data-[range-middle=true]:bg-accent data-[range-middle=true]:text-accent-foreground data-[range-start=true]:bg-[#591FFF] data-[range-start=true]:text-white data-[range-end=true]:bg-[#591FFF] data-[range-end=true]:text-white group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-ring/50 dark:hover:text-accent-foreground flex aspect-square size-auto w-full min-w-8 flex-col gap-1 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:ring-[3px] data-[range-end=true]:rounded-md data-[range-end=true]:rounded-r-md data-[range-middle=true]:rounded-none data-[range-start=true]:rounded-md data-[range-start=true]:rounded-l-md [&>span]:text-xs [&>span]:opacity-70',
-        // Booked dates styling - red background
-        isBooked && 'bg-red-100 text-red-600 font-bold border-2 border-red-300 cursor-not-allowed hover:bg-red-100 hover:text-red-600',
-        // Disabled dates styling (past, today, weekends) - gray background
-        isDisabled && !isBooked && 'bg-gray-100 text-gray-400 cursor-not-allowed hover:bg-gray-100 font-semibold',
-        // Available dates - normal hover effect
-        !isDisabled && !isBooked && 'hover:bg-[#591FFF]/10 cursor-pointer rounded-xl',
+        'flex h-9 w-9 min-w-9 mx-auto items-center justify-center rounded-full text-sm font-medium leading-none transition-colors disabled:opacity-100 aria-disabled:opacity-100 focus-visible:ring-gray-300 data-[today=true]:border-2 data-[today=true]:border-[#591FFF] data-[today=true]:bg-transparent [&>span]:hidden',
+        'data-[selected-single=true]:bg-[#591FFF] data-[selected-single=true]:text-white data-[range-middle=true]:bg-accent data-[range-middle=true]:text-accent-foreground data-[range-start=true]:bg-[#591FFF] data-[range-start=true]:text-white data-[range-end=true]:bg-[#591FFF] data-[range-end=true]:text-white group-data-[focused=true]/day:ring-gray-300 group-data-[focused=true]/day:ring-[2px]',
+        // Availability gradients use round backgrounds like the supplied reference.
+        isFullyBooked && !modifiers.selected && 'bg-gradient-to-br from-red-100 to-rose-200 text-red-700 font-bold opacity-100 cursor-pointer hover:from-red-200 hover:to-rose-300 hover:text-red-800',
+        isLowAvailability && !isDisabled && !modifiers.selected && 'bg-gradient-to-br from-yellow-50 to-amber-200 text-amber-800 font-semibold hover:from-yellow-100 hover:to-amber-300 hover:text-amber-900 cursor-pointer',
+        isGoodAvailability && !isDisabled && !modifiers.selected && 'bg-gradient-to-br from-emerald-50 to-green-200 text-green-800 font-semibold hover:from-emerald-100 hover:to-green-300 hover:text-green-900 cursor-pointer',
+        isDisabled && !isFullyBooked && 'bg-gray-100 text-gray-500 cursor-not-allowed hover:bg-gray-100 font-normal',
+        !isDisabled && !isFullyBooked && !isLowAvailability && !isGoodAvailability && 'hover:bg-[#591FFF]/10 cursor-pointer',
         defaultClassNames.day,
         className,
       )}

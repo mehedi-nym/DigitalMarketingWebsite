@@ -2,7 +2,7 @@ import { supabaseServer as supabase } from '@/lib/supabase-server'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { ChevronRight, Home } from 'lucide-react'
+import { ArrowRight, ChevronRight, Home } from 'lucide-react'
 import Header from '@/components/header'
 import Footer from '@/components/footer'
 
@@ -11,16 +11,6 @@ type Props = {
   params: {
     slug: string
   }
-}
-
-type Project = {
-  id: string
-  title: string
-  slug: string
-  category: string
-  description: string
-  image: string
-  content: string
 }
 
 /* =================================
@@ -108,6 +98,21 @@ export default async function ProjectPage({ params }: Props) {
         <div className="prose prose-neutral dark:prose-invert max-w-none text-muted-foreground leading-relaxed whitespace-pre-line">
           {project.content}
         </div>
+
+        <section className="mt-16 rounded-3xl border border-accent/20 bg-secondary/30 px-6 py-10 text-center sm:px-10">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-accent">Let’s talk</p>
+          <h2 className="text-2xl font-bold text-foreground sm:text-3xl">Have a project in mind?</h2>
+          <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
+            Schedule a consultation to discuss your goals and explore how we can help.
+          </p>
+          <Link
+            href="/consultation"
+            className="mt-7 inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 font-semibold text-accent-foreground transition hover:opacity-90"
+          >
+            Schedule a consultation now
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </section>
       </div>
       
     </section>
