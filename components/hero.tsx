@@ -1,8 +1,14 @@
+'use client'
+
 import React from 'react'
+import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { ArrowRight } from 'lucide-react'
+import ConsultationModal from '@/components/ConsultationModal'
 
 export default function Hero() {
+  const [consultationOpen, setConsultationOpen] = useState(false)
+
   return (
     <section className="relative min-h-screen w-full overflow-hidden bg-background pt-24 md:pt-32">
       {/* Minimal background accents */}
@@ -31,8 +37,8 @@ export default function Hero() {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <Button className="bg-foreground hover:bg-foreground/90 text-background font-medium px-8 py-6 text-base rounded-lg">
-                Start Project
+              <Button onClick={() => setConsultationOpen(true)} className="bg-foreground hover:bg-foreground/90 text-background font-medium px-8 py-6 text-base rounded-lg">
+                Schedule Consultation
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
               <Button onClick={() => window.location.href = "/projects"} className="border border-border hover:bg-secondary/40 bg-transparent px-8 py-6 text-base text-foreground rounded-lg transition-colors">
@@ -109,6 +115,7 @@ export default function Hero() {
           </div>
         </div>
       </div>
+      <ConsultationModal isOpen={consultationOpen} onClose={() => setConsultationOpen(false)} />
     </section>
   )
 }
