@@ -4,7 +4,7 @@ import Link from 'next/link'
 
 export default function Footer() {
   return (
-    <footer id="contact" className="border-t border-muted/30 bg-secondary/30">
+    <footer id="contact" className="border-t border-border/70 bg-secondary/25">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16 md:py-20">
         {/* Main Footer Content */}
         <div className="grid grid-cols-1 gap-12 md:grid-cols-4">

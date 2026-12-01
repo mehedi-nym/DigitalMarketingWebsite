@@ -121,7 +121,7 @@ export default function Services() {
   }
 
   return (
-    <section id="services" className="relative py-20 md:py-22 bg-background">
+    <section id="services" className="relative overflow-hidden bg-background py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mb-16 space-y-4 text-center">
@@ -141,7 +141,7 @@ export default function Services() {
           {services.map((service, idx) => (
             <div
               key={service.id}
-              className="group relative overflow-hidden rounded-2xl border border-muted/50 bg-card p-8 transition-all duration-300 hover:border-accent/50 hover:shadow-lg hover:shadow-accent/10"
+              className="group relative overflow-hidden rounded-2xl border border-border/70 bg-card p-6 shadow-sm shadow-black/[0.02] transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-xl hover:shadow-accent/10 sm:p-8"
               style={{
                 animationDelay: `${idx * 0.1}s`,
               }}
@@ -154,7 +154,7 @@ export default function Services() {
 
               <div className="relative z-10 space-y-6">
                 {/* Geometric Icon with subtle animation */}
-                <div className="inline-flex items-center justify-center w-20 h-20 rounded-xl bg-accent/10 group-hover:bg-accent/15 transition-all duration-300 group-hover:scale-110">
+                <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-accent/10 bg-gradient-to-br from-accent/15 to-accent/5 transition-all duration-300 group-hover:scale-105 group-hover:border-accent/20 group-hover:from-accent/20 group-hover:to-accent/10 sm:h-20 sm:w-20">
                   {renderShape(service.shape)}
                 </div>
 

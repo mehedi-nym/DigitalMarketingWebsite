@@ -87,12 +87,12 @@ export default function Portfolio() {
             {projects.map((project) => (
               <div
                 key={project.id}
-                className="group relative overflow-hidden rounded-2xl border border-muted/40 transition-all duration-500 hover:border-accent/50"
+              className="group relative overflow-hidden rounded-2xl border border-border/70 bg-card shadow-sm shadow-black/[0.03] transition-all duration-500 hover:-translate-y-1 hover:border-accent/40 hover:shadow-xl hover:shadow-accent/10"
                 onMouseEnter={() => setHoveredId(project.id)}
                 onMouseLeave={() => setHoveredId(null)}
               >
                 {/* Image Container */}
-                <div className="relative h-80 overflow-hidden bg-secondary/30">
+                <div className="relative h-64 overflow-hidden bg-secondary/30 sm:h-80">
                   <Image
                     src={project.image || '/placeholder.jpg'}
                     alt={project.title}
@@ -106,7 +106,7 @@ export default function Portfolio() {
                 </div>
 
                 {/* Content Container */}
-                <div className="relative bg-background p-6 md:p-8">
+                <div className="relative bg-card p-6 md:p-8">
                   {/* Category Badge */}
                   <div className="mb-3 inline-flex items-center rounded-full border border-accent/30 bg-accent/5 px-3 py-1">
                     <span className="text-xs font-semibold text-accent">

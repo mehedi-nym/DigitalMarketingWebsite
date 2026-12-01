@@ -19,8 +19,8 @@ export default function Header() {
 
 
   return (
-    <header className="fixed top-0 z-50 w-full border-b border-muted/30 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6 lg:px-8">
+    <header className="fixed top-0 z-50 w-full border-b border-border/60 bg-background/85 shadow-sm shadow-black/[0.03] backdrop-blur-xl supports-[backdrop-filter]:bg-background/75">
+      <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           
 
@@ -39,14 +39,14 @@ export default function Header() {
 </Link>
 
           {/* Nav */}
-          <nav className="hidden items-center gap-8 md:flex">
-            <a href="#services" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+          <nav aria-label="Main navigation" className="hidden items-center gap-8 md:flex">
+            <a href="#services" className="group relative py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:rounded-full after:bg-accent after:transition-all after:duration-300 hover:after:w-full">
               Services
             </a>
-            <a href="#portfolio" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+            <a href="#portfolio" className="group relative py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:rounded-full after:bg-accent after:transition-all after:duration-300 hover:after:w-full">
               Portfolio
             </a>
-            <a href="#contact" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+            <a href="#contact" className="group relative py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:rounded-full after:bg-accent after:transition-all after:duration-300 hover:after:w-full">
               Contact
             </a>
           </nav>
@@ -59,6 +59,7 @@ export default function Header() {
               variant="outline"
               size="icon"
               onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               className="rounded-full"
             >
               {theme === 'dark' ? (

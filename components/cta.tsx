@@ -23,7 +23,7 @@ export default function CTA() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <div className="space-y-12 text-center">
+        <div className="space-y-10 rounded-[2rem] border border-accent/15 bg-card/70 px-5 py-12 shadow-xl shadow-accent/[0.04] backdrop-blur-sm sm:px-10 sm:py-16 md:space-y-12 md:px-16">
           {/* Badge */}
           <div className="inline-block">
             <div className="px-4 py-2 rounded-full border border-accent/30 bg-accent/5 backdrop-blur-sm">
